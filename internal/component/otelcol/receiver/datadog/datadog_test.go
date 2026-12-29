@@ -13,6 +13,8 @@ import (
 	"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/datadogreceiver"
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/collector/config/configopaque"
+	"go.opentelemetry.io/collector/consumer/consumertest"
+	"go.opentelemetry.io/collector/receiver/receivertest"
 )
 
 func TestRun(t *testing.T) {
@@ -73,6 +75,19 @@ func TestArguments_UnmarshalAlloy(t *testing.T) {
 		require.Equal(t, otelArgs.ServerConfig.CORS.Get().AllowedOrigins[0], "https://*.test.com")
 		require.Equal(t, otelArgs.ServerConfig.CORS.Get().AllowedOrigins[1], "https://test.com")
 		require.Equal(t, otelArgs.ServerConfig.ReadTimeout, time.Hour)
+	})
+
+	t.Run("trace_id_cache_size_default", func(t *testing.T) {
+		var args datadog.Arguments
+		require.NoError(t, syntax.Unmarshal([]byte(`output { /* no-op */ }`), &args))
+		ext, err := args.Convert()
+		require.NoError(t, err)
+		require.Equal(t, 100, ext.(*datadogreceiver.Config).TraceIDCacheSize)
+
+		// The upstream receiver can't be created if the cache size isn't positive.
+		factory := datadogreceiver.NewFactory()
+		_, err = factory.CreateTraces(t.Context(), receivertest.NewNopSettings(factory.Type()), ext, consumertest.NewNop())
+		require.NoError(t, err)
 	})
 
 	t.Run("trace_id_cache_size", func(t *testing.T) {

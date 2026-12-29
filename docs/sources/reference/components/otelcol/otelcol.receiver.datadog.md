@@ -54,7 +54,7 @@ You can use the following arguments with `otelcol.receiver.datadog`:
 | `max_request_body_size`        | `string`                   | Maximum request body size the server allows.                                                                                    | `"20MiB"`                                                  | no       |
 | `read_header_timeout`          | `duration`                 | Maximum time allowed to read request headers.                                                                                   | `"1m"`                                                     | no       |
 | `read_timeout`                 | `duration`                 | Maximum time allowed to read an HTTP request, including the body.                                                               | `"1m"`                                                     | no       |
-| `trace_id_cache_size`          | `int`                      | Cache size for mapping 64-bit to 128-bit trace IDs.                                                                             | `0`                                                        | no       |
+| `trace_id_cache_size`          | `int`                      | Cache size for mapping 64-bit to 128-bit trace IDs.                                                                             | `100`                                                      | no       |
 | `write_timeout`                | `duration`                 | Maximum time allowed to write an HTTP response.                                                                                 | `"30s"`                                                    | no       |
 
 

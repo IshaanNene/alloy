@@ -114,6 +114,7 @@ func (args *Arguments) SetToDefault() {
 			ReadHeaderTimeout:     otelcol.DefaultHTTPServerReadHeaderTimeout,
 			WriteTimeout:          otelcol.DefaultHTTPServerWriteTimeout,
 		},
+		TraceIDCacheSize:          100,
 		IdleSeriesCleanupInterval: 5 * time.Minute,
 		DecodeJSONMessage:         true,
 	}

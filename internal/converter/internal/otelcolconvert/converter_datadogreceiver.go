@@ -48,6 +48,7 @@ func toDatadogReceiver(state *State, id componentstatus.InstanceID, cfg *datadog
 
 	return &datadog.Arguments{
 		HTTPServer:        *toHTTPServerArguments(&cfg.ServerConfig),
+		TraceIDCacheSize:  cfg.TraceIDCacheSize,
 		DecodeJSONMessage: cfg.Logs.DecodeJSONMessage,
 		DebugMetrics:      common.DefaultValue[datadog.Arguments]().DebugMetrics,
 
